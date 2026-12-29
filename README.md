@@ -95,7 +95,7 @@ O simplemente arrastra la carpeta `dist` a [app.netlify.com/drop](https://app.ne
 - **ProductInfo** - Información sobre MyCar y sus beneficios
 - **UserTypes** - Sección destacando los dos tipos de usuarios (conductores y dueños)
 - **Features** - Características: registro diario, múltiples servicios, estadísticas
-- **Newsletter** - Formulario de suscripción Mailchimp para acceso anticipado
+- **Newsletter** - Formulario de suscripción Brevo para acceso anticipado
 - **PrivacyPolicy** - Componente con la política de privacidad completa
 - **Footer** - Pie de página con información de contacto y enlaces
 
