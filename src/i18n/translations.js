@@ -52,7 +52,9 @@ export const translations = {
     newsletter: {
       title: 'Sé el primero en conocer MyCar',
       subtitle: 'Suscríbete para recibir notificaciones cuando la app esté disponible y obtén acceso anticipado',
-      required: 'indica requerido',
+      sending: 'Enviando...',
+      success: '¡Listo! Tu suscripción se realizó correctamente.',
+      error: 'No pudimos validar tu suscripción. Inténtalo de nuevo.',
       email: 'Email',
       emailPlaceholder: 'tu@email.com',
       name: 'Nombre',
@@ -148,7 +150,9 @@ export const translations = {
     newsletter: {
       title: 'Be the first to know MyCar',
       subtitle: 'Subscribe to be notified when the app is available and get early access',
-      required: 'indicates required',
+      sending: 'Sending...',
+      success: 'Done! You have been subscribed successfully.',
+      error: 'We could not validate your subscription. Please try again.',
       email: 'Email',
       emailPlaceholder: 'you@email.com',
       name: 'Name',

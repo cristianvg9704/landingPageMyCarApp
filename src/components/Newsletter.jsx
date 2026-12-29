@@ -1,49 +1,35 @@
-import { useEffect } from 'react';
+import { useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 
+// Formulario de Brevo (https://www.brevo.com). Se envía por AJAX al mismo endpoint del formulario embebido.
+const BREVO_FORM_URL =
+  'https://5d432e56.sibforms.com/serve/MUIFAP6DJOe22tOpFrHBWjMrkC8pBwYK4g5OzOXnbsdaW4DTCRo7UmIfAAcdvvUiLRB7eFjY84t9HGln5vw-uMc-cb3nG-qyCK2JGLYhRv3w5HTlKpQypj6qqHcLo31xBypubQeYH7sre1IXXukFYD1INpr5ryQy-F2cYs0IQHQDMCPncjkc1newKiWwYt1jMkbKn4TSMIoxLxeSiw==';
+
 const Newsletter = () => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const tr = t.newsletter;
-  useEffect(() => {
-    // Configurar campos de Mailchimp antes de cargar el script
-    if (typeof window !== 'undefined') {
-      window.fnames = new Array();
-      window.ftypes = new Array();
-      window.fnames[0] = 'EMAIL';
-      window.ftypes[0] = 'email';
-      window.fnames[1] = 'FNAME';
-      window.ftypes[1] = 'text';
-      window.fnames[2] = 'LNAME';
-      window.ftypes[2] = 'text';
-      window.fnames[3] = 'ADDRESS';
-      window.ftypes[3] = 'address';
-      window.fnames[4] = 'PHONE';
-      window.ftypes[4] = 'phone';
-      window.fnames[5] = 'BIRTHDAY';
-      window.ftypes[5] = 'birthday';
-      window.fnames[6] = 'COMPANY';
-      window.ftypes[6] = 'text';
+  const [status, setStatus] = useState('idle'); // idle | sending | success | error
 
-      // Cargar script de validación de Mailchimp
-      const script = document.createElement('script');
-      script.src = '//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js';
-      script.async = true;
-      script.onload = () => {
-        // Inicializar Mailchimp después de cargar jQuery
-        if (typeof window.jQuery !== 'undefined') {
-          window.$mcj = window.jQuery.noConflict(true);
-        }
-      };
-      document.body.appendChild(script);
-
-      return () => {
-        // Limpiar script al desmontar
-        if (script.parentNode) {
-          script.parentNode.removeChild(script);
-        }
-      };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setStatus('sending');
+    try {
+      const res = await fetch(`${BREVO_FORM_URL}?isAjax=1`, { method: 'POST', body: new FormData(form) });
+      const data = await res.json();
+      if (data && data.success) {
+        setStatus('success');
+        form.reset();
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
     }
-  }, []);
+  };
+
+  const inputClass =
+    'w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent';
 
   return (
     <section id="newsletter" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-600 to-blue-600">
@@ -54,92 +40,83 @@ const Newsletter = () => {
         <p className="text-xl text-indigo-100 mb-8">
           {tr.subtitle}
         </p>
-        
+
         <div className="bg-white rounded-xl p-8 shadow-2xl">
-          <div id="mc_embed_signup" className="w-full">
-            <form 
-              action="https://app.us17.list-manage.com/subscribe/post?u=1e478a0cb4ea2a00582e33639&amp;id=c50db490ad&amp;f_id=008241e2f0" 
-              method="post" 
-              id="mc-embedded-subscribe-form" 
-              name="mc-embedded-subscribe-form" 
-              className="validate" 
-              target="_blank"
-              noValidate
-            >
-              <div id="mc_embed_signup_scroll" className="space-y-4">
-                <div className="hidden">
-                  <div className="indicates-required">
-                    <span className="asterisk text-red-500">*</span> {tr.required}
-                  </div>
-                </div>
-                
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <div className="flex-1">
-                    <label htmlFor="mce-EMAIL" className="block text-left text-sm font-medium text-gray-700 mb-1">
-                      {tr.email} <span className="text-red-500">*</span>
-                    </label>
-                    <input 
-                      type="email" 
-                      name="EMAIL" 
-                      className="required email w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent" 
-                      id="mce-EMAIL" 
-                      required 
-                      placeholder={tr.emailPlaceholder}
-                    />
-                  </div>
-                  
-                  <div className="flex-1">
-                    <label htmlFor="mce-FNAME" className="block text-left text-sm font-medium text-gray-700 mb-1">
-                      {tr.name}
-                    </label>
-                    <input 
-                      type="text" 
-                      name="FNAME" 
-                      className="text w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent" 
-                      id="mce-FNAME" 
-                      placeholder={tr.namePlaceholder}
-                    />
-                  </div>
-                </div>
-
-                {/* Mensajes de respuesta */}
-                <div id="mce-responses" className="clear">
-                  <div className="response hidden" id="mce-error-response" style={{display: 'none'}}></div>
-                  <div className="response hidden" id="mce-success-response" style={{display: 'none'}}></div>
-                </div>
-
-                {/* Campo anti-spam */}
-                <div aria-hidden="true" style={{position: 'absolute', left: '-5000px'}}>
-                  <input 
-                    type="text" 
-                    name="b_1e478a0cb4ea2a00582e33639_c50db490ad" 
-                    tabIndex="-1" 
-                    value="" 
-                  />
-                </div>
-
-                <div className="optionalParent">
-                  <div className="clear">
-                    <button 
-                      type="submit" 
-                      name="subscribe" 
-                      id="mc-embedded-subscribe" 
-                      className="w-full bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition shadow-lg"
-                    >
-                      {tr.submit}
-                    </button>
-                  </div>
-                </div>
+          <form
+            id="sib-form"
+            method="POST"
+            action={BREVO_FORM_URL}
+            data-type="subscription"
+            onSubmit={handleSubmit}
+            className="space-y-4"
+          >
+            <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex-1">
+                <label htmlFor="EMAIL" className="block text-left text-sm font-medium text-gray-700 mb-1">
+                  {tr.email} <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="EMAIL"
+                  name="EMAIL"
+                  required
+                  maxLength={200}
+                  autoComplete="email"
+                  placeholder={tr.emailPlaceholder}
+                  className={inputClass}
+                />
               </div>
-            </form>
-          </div>
+
+              <div className="flex-1">
+                <label htmlFor="NOMBRE" className="block text-left text-sm font-medium text-gray-700 mb-1">
+                  {tr.name} <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="NOMBRE"
+                  name="NOMBRE"
+                  required
+                  maxLength={200}
+                  autoComplete="given-name"
+                  placeholder={tr.namePlaceholder}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+
+            {/* Campo anti-spam de Brevo: debe quedar vacío y fuera de pantalla */}
+            <div aria-hidden="true" style={{ position: 'absolute', left: '-5000px' }}>
+              <input type="text" name="email_address_check" defaultValue="" tabIndex={-1} autoComplete="off" />
+            </div>
+            <input type="hidden" name="locale" value={lang} />
+
+            <div aria-live="polite">
+              {status === 'success' && (
+                <p className="rounded-lg border border-green-400 bg-green-50 px-4 py-3 text-left text-green-900">
+                  {tr.success}
+                </p>
+              )}
+              {status === 'error' && (
+                <p className="rounded-lg border border-red-400 bg-red-50 px-4 py-3 text-left text-red-900">
+                  {tr.error}
+                </p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              disabled={status === 'sending'}
+              className="w-full bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {status === 'sending' ? tr.sending : tr.submit}
+            </button>
+          </form>
         </div>
-        
+
         <p className="text-indigo-100 text-sm mt-6">
           {tr.privacyNote}
         </p>
       </div>
-
     </section>
   );
 };
