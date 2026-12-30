@@ -2,7 +2,7 @@ export const translations = {
   es: {
     docTitle: 'MyCar - Organiza los ingresos de tus vehículos',
     langToggleLabel: 'Cambiar idioma a inglés',
-    nav: { product: 'Producto', features: 'Características', newsletter: 'Newsletter', home: 'Inicio', privacy: 'Privacidad', terms: 'Términos', support: 'Soporte' },
+    nav: { product: 'Producto', features: 'Características', screens: 'La app', newsletter: 'Newsletter', home: 'Inicio', privacy: 'Privacidad', terms: 'Términos', support: 'Soporte' },
     hero: {
       titleStart: 'Organiza los ingresos de',
       titleHighlight: ' tus vehículos',
@@ -47,6 +47,18 @@ export const translations = {
         { title: 'Registro de ingresos diarios', description: 'Registra fácilmente los ingresos de cada vehículo al final del día. Interfaz simple y rápida para que no pierdas tiempo.' },
         { title: 'Múltiples servicios', description: 'Gestiona vehículos trabajando como taxi, paquetería, delivery o cualquier otro servicio de transporte.' },
         { title: 'Estadísticas y reportes', description: 'Visualiza tus ingresos totales, promedios diarios y tendencias. Mantén tus cuentas siempre organizadas.' },
+      ],
+    },
+    screens: {
+      title: 'Así se ve MyCar',
+      subtitle: 'Un vistazo a la app: cuánto te cuesta cada kilómetro, tus viajes, tus gastos y los vencimientos de tus carros.',
+      items: [
+        { title: 'Tu carro de un vistazo', description: 'El costo real por kilómetro y los días que faltan para el próximo vencimiento.', alt: 'Pantalla de inicio de MyCar con el costo por kilómetro, los días para el SOAT y la bitácora del carro' },
+        { title: 'Viajes por GPS', description: 'Mide cada viaje, incluso con la pantalla apagada, y ve cuánto te costó.', alt: 'Pantalla de viaje en curso con los kilómetros recorridos, el tiempo y el costo aproximado' },
+        { title: 'Registra hablando', description: 'Dicta un gasto o un ingreso y corrige cualquier palabra con un toque.', alt: 'Pantalla de registro por voz con la frase "Gasté $50.000 en gasolina para la Duster ayer"' },
+        { title: 'Finanzas claras', description: 'Ingresos, gastos y balance de cada uno de tus carros.', alt: 'Pantalla de finanzas con el balance de ingresos y gastos por carro' },
+        { title: 'Nada se te vence', description: 'SOAT, tecnomecánica y seguros, con aviso antes de cada fecha.', alt: 'Pantalla de alertas con los próximos vencimientos de SOAT, tecnomecánica y seguro' },
+        { title: 'Modo oscuro', description: 'Automático según tu celular, o siempre claro u oscuro.', alt: 'Pantalla de ajustes de MyCar en modo oscuro' },
       ],
     },
     newsletter: {
@@ -98,7 +110,7 @@ export const translations = {
   en: {
     docTitle: 'MyCar - Organize the income of your vehicles',
     langToggleLabel: 'Change language to Spanish',
-    nav: { product: 'Product', features: 'Features', newsletter: 'Newsletter', home: 'Home', privacy: 'Privacy', terms: 'Terms', support: 'Support' },
+    nav: { product: 'Product', features: 'Features', screens: 'The app', newsletter: 'Newsletter', home: 'Home', privacy: 'Privacy', terms: 'Terms', support: 'Support' },
     hero: {
       titleStart: 'Organize the income of',
       titleHighlight: ' your vehicles',
@@ -143,6 +155,18 @@ export const translations = {
         { title: 'Daily income recording', description: 'Easily record the income of each vehicle at the end of the day. A simple, fast interface so you do not waste time.' },
         { title: 'Multiple services', description: 'Manage vehicles working as taxis, parcel delivery, food delivery or any other transport service.' },
         { title: 'Statistics and reports', description: 'View your total income, daily averages and trends. Keep your accounts organized at all times.' },
+      ],
+    },
+    screens: {
+      title: 'See MyCar in action',
+      subtitle: 'A look at the app: what each kilometer costs you, your trips, your expenses and your cars\' due dates.',
+      items: [
+        { title: 'Your car at a glance', description: 'The real cost per kilometer and the days left until the next due date.', alt: 'MyCar home screen with the cost per kilometer, the days until the insurance renewal and the car log' },
+        { title: 'GPS trips', description: 'Track every trip, even with the screen off, and see what it cost you.', alt: 'Trip in progress screen with the kilometers driven, the time and the approximate cost' },
+        { title: 'Log by voice', description: 'Dictate an expense or income and fix any word with a tap.', alt: 'Voice entry screen with a spoken expense of $50,000 for gas' },
+        { title: 'Clear finances', description: 'Income, expenses and balance for each of your cars.', alt: 'Finances screen with the income and expense balance per car' },
+        { title: 'Never miss a due date', description: 'Insurance, inspections and payments, with a reminder before each date.', alt: 'Alerts screen with upcoming insurance and inspection due dates' },
+        { title: 'Dark mode', description: 'Automatic, following your phone, or always light or dark.', alt: 'MyCar settings screen in dark mode' },
       ],
     },
     newsletter: {

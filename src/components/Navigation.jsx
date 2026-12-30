@@ -44,6 +44,12 @@ const Navigation = () => {
                   {tn.features}
                 </button>
                 <button 
+                  onClick={() => scrollToSection('pantallas')}
+                  className="text-gray-600 hover:text-gray-900 transition"
+                >
+                  {tn.screens}
+                </button>
+                <button 
                   onClick={() => scrollToSection('newsletter')}
                   className="text-gray-600 hover:text-gray-900 transition"
                 >
